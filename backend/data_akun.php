@@ -143,6 +143,11 @@ if (isset($_GET['edit'])) {
                 <i class="bi bi-person-gear"></i> Data Akun
             </a>
         </li>
+        <li class="nav-item">
+    <a class="nav-link" href="pesan_masuk.php">
+        <i class="bi bi-envelope"></i> Pesan Masuk
+    </a>
+</li>
         <hr class="border-secondary mx-3 my-2">
         <li class="nav-item">
             <a class="nav-link" href="../index.php">

@@ -166,6 +166,17 @@ if (isset($_GET['edit'])) {
                 <i class="bi bi-person-gear"></i> Data Akun
             </a>
         </li>
+        <li class="nav-item">
+    <a class="nav-link <?php echo $level == 3 ? 'active' : 'disabled'; ?>" href="pesan_masuk.php">
+        <i class="bi bi-envelope"></i> Pesan Masuk
+        <?php 
+        $belum = mysqli_num_rows(mysqli_query($conn, "SELECT * FROM pesan_kontak WHERE dibaca=0"));
+        if($belum > 0): 
+        ?>
+            <span class="badge bg-danger ms-1"><?php echo $belum; ?></span>
+        <?php endif; ?>
+    </a>
+</li>
         <hr class="border-secondary mx-3 my-2">
         <li class="nav-item">
             <a class="nav-link" href="../index.php">

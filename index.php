@@ -61,11 +61,11 @@ include 'koneksi.php';
     </a>
 
     <div class="social-links text-center">
-      <a href="#" class="twitter"><i class="bi bi-twitter-x"></i></a>
-      <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
-      <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
-      <a href="#" class="google-plus"><i class="bi bi-skype"></i></a>
-      <a href="#" class="linkedin"><i class="bi bi-linkedin"></i></a>
+      <a href="https://www.tiktok.com/@smkn4kotabogor" class="tiktok"><i class="bi bi-tiktok"></i></a>
+      <a href="https://www.facebook.com/smknegeri4bogor/" class="facebook"><i class="bi bi-facebook"></i></a>
+      <a href="https://www.instagram.com/smkn4kotabogor/" class="instagram"><i class="bi bi-instagram"></i></a>
+      <a href="https://www.youtube.com/@smknegeri4bogor905" class="youtube"><i class="bi bi-youtube"></i></a>
+      <a href="https://id.linkedin.com/company/smkn-4-bogor" class="linkedin"><i class="bi bi-linkedin"></i></a>
     </div>
 
     <nav id="navmenu" class="navmenu">
@@ -76,18 +76,27 @@ include 'koneksi.php';
         <li><a href="#Galeri"><i class="bi bi-images navicon"></i> Galeri</a></li>
         <li><a href="#services"><i class="bi bi-hdd-stack navicon"></i> Program Unggulan</a></li>
         <li class="dropdown"><a href="#"><i class="bi bi-menu-button navicon"></i> <span>Data</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-          <ul>
-            <?php if(isset($_SESSION['status']) && $_SESSION['status'] == "login"): ?>
-              <li><a href="backend/data_kelas.php">Data Kelas</a></li>
-              <li><a href="backend/data_siswa.php">Data Siswa</a></li>
-              <?php if($_SESSION['level'] == 3): ?>
-                <li><a href="backend/data_akun.php">Data Akun</a></li>
-              <?php endif; ?>
-            <?php else: ?>
-              <li><a href="login.php">Login untuk Akses Data</a></li>
-            <?php endif; ?>
-          </ul>
-        </li>
+  <ul>
+    <?php if(isset($_SESSION['status']) && $_SESSION['status'] == "login"): ?>
+      <li><a href="backend/data_kelas.php">Data Kelas</a></li>
+      <li><a href="backend/data_siswa.php">Data Siswa</a></li>
+      <?php if($_SESSION['level'] == 3): ?>
+        <li><a href="backend/data_akun.php">Data Akun</a></li>
+        <li><a href="backend/pesan_masuk.php">
+          Pesan Masuk
+          <?php 
+          $belum = mysqli_num_rows(mysqli_query($conn, "SELECT * FROM pesan_kontak WHERE dibaca=0"));
+          if($belum > 0): 
+          ?>
+            <span class="badge bg-danger ms-1"><?php echo $belum; ?></span>
+          <?php endif; ?>
+        </a></li>
+      <?php endif; ?>
+    <?php else: ?>
+      <li><a href="login.php">Login untuk Akses Data</a></li>
+    <?php endif; ?>
+  </ul>
+</li>
         <li><a href="#contact"><i class="bi bi-envelope navicon"></i> Kontak</a></li>
         <?php if(isset($_SESSION['status']) && $_SESSION['status'] == "login"): ?>
           <li>
@@ -120,7 +129,10 @@ include 'koneksi.php';
         <h2>Ekstrakulikuler</h2>
         <p>SMKN 4 Bogor menyediakan beragam pilihan kegiatan ekstrakurikuler
             yang tidak hanya mengasah minat dan bakat, tetapi juga mendukung
-            pengembangan kompetensi kejuruan para siswanya.</p>
+            pengembangan kompetensi kejuruan para siswanya. Melalui kegiatan
+            tersebut, siswa-siswi dibekali soft skills seperti kepemimpinan dan
+            kerja sama tim yang sangat dibutuhkan untuk berprestasi di berbagai
+            ajang serta memasuki dunia kerja..</p>
       </div>
       <div class="container" data-aos="fade-up" data-aos-delay="100">
         <div class="row gy-4 justify-content-center">
@@ -288,46 +300,18 @@ include 'koneksi.php';
     <!-- Galeri Section (Point 6) -->
     <section id="Galeri" class="portfolio section light-background">
       <div class="container section-title" data-aos="fade-up">
-        <h2>Galeri & Karakteristik Sekolah</h2>
-        <p>Informasi mengenai karakteristik SMKN 4 Bogor meliputi lingkungan sekolah, jumlah siswa, dan jumlah guru yang mendukung proses pembelajaran.</p>
+        <h2>Galeri</h2>
+        <p> Melalui sederet foto dokumentasi ini, kita dapat menyaksikan
+            langsung ragam foto-foto SMKN 4 Bogor yang memamerkan keterampilan
+            dan kreativitas para siswanya. Setiap gambar yang ditampilkan bukan
+            sekadar potret karya, melainkan bukti visual yang merefleksikan
+            kompetensi kejuruan yang mereka kuasai dengan sangat membanggakan.</p>
       </div>
       
-      <!-- Info Karakteristik Sekolah -->
-      <div class="container mb-5" data-aos="fade-up" data-aos-delay="100">
-        <div class="row g-4">
-          <div class="col-md-4">
-            <div class="card h-100 border-0 shadow-sm">
-              <div class="card-body text-center p-4">
-                <i class="bi bi-tree fs-1 text-success mb-3"></i>
-                <h5>Lingkungan Sekolah</h5>
-                <p class="text-muted">SMKN 4 Bogor memiliki lingkungan sekolah yang asri dan nyaman untuk belajar, dilengkapi dengan fasilitas taman dan area hijau yang terawat. Lokasi sekolah berada di kawasan yang strategis di Kota Bogor Selatan.</p>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <div class="card h-100 border-0 shadow-sm">
-              <div class="card-body text-center p-4">
-                <i class="bi bi-people-fill fs-1 text-primary mb-3"></i>
-                <h5>Jumlah Siswa</h5>
-                <p class="text-muted">Saat ini SMKN 4 Bogor memiliki <strong><?php echo $jml_siswa; ?> siswa</strong> yang tersebar di berbagai kelas dan kompetensi keahlian. Setiap tahun, sekolah menerima pendaftaran baru dari lulusan SMP/MTs.</p>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <div class="card h-100 border-0 shadow-sm">
-              <div class="card-body text-center p-4">
-                <i class="bi bi-person-badge fs-1 text-warning mb-3"></i>
-                <h5>Jumlah Guru</h5>
-                <p class="text-muted">SMKN 4 Bogor didukung oleh <strong>60 guru profesional</strong> yang kompeten di bidangnya, termasuk guru produktif yang memiliki pengalaman industri dan sertifikasi kompetensi.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      
 
       <!-- Galeri Foto -->
       <div class="container">
-        <h4 class="text-center mb-4 fw-bold">Dokumentasi Kegiatan</h4>
         <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
           <ul class="portfolio-filters isotope-filters" data-aos="fade-up" data-aos-delay="100">
             <li data-filter="*" class="filter-active">Semua</li>
@@ -351,16 +335,16 @@ include 'koneksi.php';
 
             <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product">
               <div class="portfolio-content h-100">
-                <img src="assets/img/portfolio/PRESTASI1" class="img-fluid" alt="">
+                <img src="assets/img/portfolio/mawar.jpg" class="img-fluid" alt="">
                 <div class="portfolio-info">
                   <h4>Meraih medali pada kejuaraan pencak silat</h4>
                   <p>Prestasi murid</p>
-                  <a href="assets/img/portfolio/PRESTASI1" title="Meraih medali pada kejuaraan pencak silat" data-gallery="portfolio-gallery-product" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                  <a href="assets/img/portfolio/mawar.jpg" title="Meraih medali pada kejuaraan pencak silat" data-gallery="portfolio-gallery-product" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
                 </div>
               </div>
             </div>
 
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-branding">
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-books">
               <div class="portfolio-content h-100">
                 <img src="assets/img/portfolio/ptn1.jpg" class="img-fluid" alt="">
                 <div class="portfolio-info">
@@ -371,7 +355,7 @@ include 'koneksi.php';
               </div>
             </div>
 
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-books">
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
               <div class="portfolio-content h-100">
                 <img src="assets/img/portfolio/ko2.jpg" class="img-fluid" alt="">
                 <div class="portfolio-info">
@@ -382,7 +366,7 @@ include 'koneksi.php';
               </div>
             </div>
 
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product">
               <div class="portfolio-content h-100">
                 <img src="assets/img/portfolio/pres4.jpg" class="img-fluid" alt="">
                 <div class="portfolio-info">
@@ -393,7 +377,7 @@ include 'koneksi.php';
               </div>
             </div>
 
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product">
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-branding">
               <div class="portfolio-content h-100">
                 <img src="assets/img/portfolio/presk.jpg" class="img-fluid" alt="">
                 <div class="portfolio-info">
@@ -404,7 +388,7 @@ include 'koneksi.php';
               </div>
             </div>
 
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-branding">
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-books">
               <div class="portfolio-content h-100">
                 <img src="assets/img/portfolio/ptn3.jpg" class="img-fluid" alt="">
                 <div class="portfolio-info">
@@ -415,7 +399,7 @@ include 'koneksi.php';
               </div>
             </div>
 
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-books">
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
               <div class="portfolio-content h-100">
                 <img src="assets/img/portfolio/ko3.jpg" class="img-fluid" alt="">
                 <div class="portfolio-info">
@@ -426,7 +410,7 @@ include 'koneksi.php';
               </div>
             </div>
 
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product">
               <div class="portfolio-content h-100">
                 <img src="assets/img/portfolio/pres3.jpg" class="img-fluid" alt="">
                 <div class="portfolio-info">
@@ -437,7 +421,7 @@ include 'koneksi.php';
               </div>
             </div>
 
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product">
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-branding">
               <div class="portfolio-content h-100">
                 <img src="assets/img/portfolio/pres2.jpg" class="img-fluid" alt="">
                 <div class="portfolio-info">
@@ -456,7 +440,9 @@ include 'koneksi.php';
     <section id="services" class="services section">
       <div class="container section-title" data-aos="fade-up">
         <h2>Program Unggulan</h2>
-        <p>SMKN 4 Bogor memiliki berbagai program unggulan yang dirancang untuk mempersiapkan siswa menjadi tenaga terampil.</p>
+        <p>SMKN 4 Bogor memiliki berbagai program unggulan yang dirancang
+            untuk mempersiapkan siswa menjadi tenaga terampil, berkarakter,
+            dan siap bersaing di dunia kerja maupun pendidikan tinggi.</p>
       </div>
       <div class="container">
         <div class="row gy-4">
